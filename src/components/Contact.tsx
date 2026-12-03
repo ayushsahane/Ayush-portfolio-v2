@@ -14,6 +14,14 @@ const Contact = () => {
                 ayush9univ@gmail.com
               </a>
             </p>
+            <h4>Phone</h4>
+            <p>
+              <a href="tel:+61433459163" data-cursor="disable">
+                +61 433 459 163
+              </a>
+            </p>
+            <h4>Location</h4>
+            <p>Adelaide, South Australia</p>
             <h4>Education</h4>
             <p>Masters of Computer Science</p>
             <p>Bachelor of Computer Engineering</p>
@@ -24,6 +32,7 @@ const Contact = () => {
             <a
               href="https://github.com/ayushsahane"
               target="_blank"
+              rel="noreferrer"
               data-cursor="disable"
               className="contact-social"
             >
@@ -32,6 +41,7 @@ const Contact = () => {
             <a
               href="https://www.linkedin.com/in/ayush-sahane/"
               target="_blank"
+              rel="noreferrer"
               data-cursor="disable"
               className="contact-social"
             >
@@ -40,6 +50,7 @@ const Contact = () => {
             <a
               href="https://www.instagram.com/ayushh_96k?igsh=czh1czl6OGxiZGdv&utm_source=qr"
               target="_blank"
+              rel="noreferrer"
               data-cursor="disable"
               className="contact-social"
             >
@@ -51,7 +62,7 @@ const Contact = () => {
               Designed and Developed <br /> by <span>Ayush Sahane</span>
             </h2>
             <h5>
-              <MdCopyright /> 2025
+              <MdCopyright /> {new Date().getFullYear()}
             </h5>
           </div>
         </div>

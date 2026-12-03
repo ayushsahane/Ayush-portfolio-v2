@@ -1,20 +1,68 @@
 import { useState, useCallback } from "react";
 import "./styles/Work.css";
 import WorkImage from "./WorkImage";
-import { MdArrowBack, MdArrowForward } from "react-icons/md";
+import { MdArrowBack, MdArrowForward, MdArrowOutward } from "react-icons/md";
+import { FaGithub, FaFileLines } from "react-icons/fa6";
 
-const projects = [
+type Project = {
+  title: string;
+  category: string;
+  description: string;
+  highlights: string[];
+  tools: string[];
+  image: string;
+  github?: string;
+  paper?: string;
+  badge?: string;
+};
+
+const GITHUB_PROFILE = "https://github.com/ayushsahane";
+
+const projects: Project[] = [
   {
-    title: "Brain Tumor Detection",
-    category: "AI-Based Detection System",
-    tools: "Python, TensorFlow, OpenCV",
-    image: "/images/Solidx.png",
+    title: "Brain Tumor Detection System",
+    category: "Machine Learning · Medical Imaging",
+    description:
+      "An AI-powered Streamlit app that detects brain tumors from 2D MRI scans using a Convolutional Neural Network.",
+    highlights: [
+      "Automatic brain-region cropping and image preprocessing pipeline",
+      "CNN classifier for Tumor / No Tumor with confidence scores",
+      "Research paper published in IRJET",
+    ],
+    tools: ["Python", "TensorFlow", "Keras", "OpenCV", "NumPy", "Streamlit"],
+    image: "/images/Brain.png",
+    github: "https://github.com/ayushsahane/Brain-Tumor-Detection-System",
+    paper: "https://www.irjet.net/archives/V12/i3/IRJET-V12I3146.pdf",
+    badge: "Published · IRJET",
   },
   {
-    title: "Stock Prediction System",
-    category: "AI-Based Price Predictor",
-    tools: "Python, Pandas, Scikit-learn",
-    image: "/images/radix.png",
+    title: "Stock Price Prediction",
+    category: "Deep Learning · Time-Series Forecasting",
+    description:
+      "A stacked LSTM recurrent neural network that forecasts Google stock prices from five years of historical market data.",
+    highlights: [
+      "Data cleaning, feature scaling and 60-day sliding windows",
+      "Stacked LSTM layers with dropout regularisation",
+      "Predicted vs. real price evaluation on unseen 2017 data",
+    ],
+    tools: ["Python", "Keras", "Pandas", "scikit-learn", "Matplotlib"],
+    image: "/images/stock_lstm.png",
+    github: "https://github.com/ayushsahane/Stock-Prediction",
+  },
+  {
+    title: "Secure Overlay Chat Protocol",
+    category: "Cybersecurity · Backend Engineering",
+    description:
+      "A secure chat platform (v1.3) built around protocol-oriented message handling and a privacy-focused design.",
+    highlights: [
+      "Django backend for authentication and message flow control",
+      "Modular architecture for reliability and maintainability",
+      "Iterative protocol versions up to V1.3",
+    ],
+    tools: ["Python", "Django", "SQLite", "JavaScript", "HTML/CSS", "Git"],
+    image: "/images/secure_chat.png",
+    // TODO: replace with the repository link once the repo is public
+    github: GITHUB_PROFILE,
   },
 ];
 
@@ -33,26 +81,32 @@ const Work = () => {
   );
 
   const goToPrev = useCallback(() => {
-    const newIndex =
-      currentIndex === 0 ? projects.length - 1 : currentIndex - 1;
-    goToSlide(newIndex);
+    goToSlide(currentIndex === 0 ? projects.length - 1 : currentIndex - 1);
   }, [currentIndex, goToSlide]);
 
   const goToNext = useCallback(() => {
-    const newIndex =
-      currentIndex === projects.length - 1 ? 0 : currentIndex + 1;
-    goToSlide(newIndex);
+    goToSlide(currentIndex === projects.length - 1 ? 0 : currentIndex + 1);
   }, [currentIndex, goToSlide]);
 
   return (
     <div className="work-section" id="work">
       <div className="work-container section-container">
-        <h2>
-          My <span>Work</span>
-        </h2>
+        <div className="work-header">
+          <h2>
+            My <span>Work</span>
+          </h2>
+          <a
+            className="work-all-link"
+            href={`${GITHUB_PROFILE}?tab=repositories`}
+            target="_blank"
+            rel="noreferrer"
+            data-cursor="disable"
+          >
+            <FaGithub /> All repositories <MdArrowOutward />
+          </a>
+        </div>
 
         <div className="carousel-wrapper">
-          {/* Navigation Arrows */}
           <button
             className="carousel-arrow carousel-arrow-left"
             onClick={goToPrev}
@@ -70,34 +124,74 @@ const Work = () => {
             <MdArrowForward />
           </button>
 
-          {/* Slides */}
           <div className="carousel-track-container">
             <div
               className="carousel-track"
-              style={{
-                transform: `translateX(-${currentIndex * 100}%)`,
-              }}
+              style={{ transform: `translateX(-${currentIndex * 100}%)` }}
             >
               {projects.map((project, index) => (
-                <div className="carousel-slide" key={index}>
+                <div className="carousel-slide" key={project.title}>
                   <div className="carousel-content">
                     <div className="carousel-info">
                       <div className="carousel-number">
-                        <h3>0{index + 1}</h3>
+                        <h3>{String(index + 1).padStart(2, "0")}</h3>
                       </div>
                       <div className="carousel-details">
+                        {project.badge && (
+                          <span className="project-badge">{project.badge}</span>
+                        )}
                         <h4>{project.title}</h4>
-                        <p className="carousel-category">
-                          {project.category}
+                        <p className="carousel-category">{project.category}</p>
+                        <p className="project-description">
+                          {project.description}
                         </p>
+                        <ul className="project-highlights">
+                          {project.highlights.map((h) => (
+                            <li key={h}>{h}</li>
+                          ))}
+                        </ul>
                         <div className="carousel-tools">
-                          <span className="tools-label">Tools & Features</span>
-                          <p>{project.tools}</p>
+                          <span className="tools-label">Tech Stack</span>
+                          <div className="project-chips">
+                            {project.tools.map((t) => (
+                              <span className="project-chip" key={t}>
+                                {t}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                        <div className="project-actions">
+                          {project.github && (
+                            <a
+                              className="project-btn"
+                              href={project.github}
+                              target="_blank"
+                              rel="noreferrer"
+                              data-cursor="disable"
+                            >
+                              <FaGithub /> View Code <MdArrowOutward />
+                            </a>
+                          )}
+                          {project.paper && (
+                            <a
+                              className="project-btn project-btn-outline"
+                              href={project.paper}
+                              target="_blank"
+                              rel="noreferrer"
+                              data-cursor="disable"
+                            >
+                              <FaFileLines /> Read Paper <MdArrowOutward />
+                            </a>
+                          )}
                         </div>
                       </div>
                     </div>
                     <div className="carousel-image-wrapper">
-                      <WorkImage image={project.image} alt={project.title} />
+                      <WorkImage
+                        image={project.image}
+                        alt={project.title}
+                        link={project.github}
+                      />
                     </div>
                   </div>
                 </div>
@@ -105,13 +199,13 @@ const Work = () => {
             </div>
           </div>
 
-          {/* Dot Indicators */}
           <div className="carousel-dots">
-            {projects.map((_, index) => (
+            {projects.map((p, index) => (
               <button
-                key={index}
-                className={`carousel-dot ${index === currentIndex ? "carousel-dot-active" : ""
-                  }`}
+                key={p.title}
+                className={`carousel-dot ${
+                  index === currentIndex ? "carousel-dot-active" : ""
+                }`}
                 onClick={() => goToSlide(index)}
                 aria-label={`Go to project ${index + 1}`}
                 data-cursor="disable"

@@ -7,7 +7,7 @@ const roles = [
   "Software Developer",
   "Data Scientist",
   "ML Engineer",
-  "Data Engineer",
+  "Cybersecurity Enthusiast",
   "Teaching Assistant",
   "Tech Enthusiast",
 ];

@@ -6,7 +6,7 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          I’m Ayush Sahane, a tech-driven Master’s student in Computer Science at Adelaide University Australia with a strong foundation in Data Science, Machine Learning, and Cybersecurity. I hold a Diploma in IT and a B.E. in Computer Engineering, and currently work as a Teaching Assistant, mentoring students in C/C++ and core software development concepts. I have demonstrated leadership as the President of Google Developer Groups On Campus(Selected By Google India),leading a 25+ member team and organizing 15+ impactful events. My technical expertise spans Python, R, SQL, C/C++, and frameworks like TensorFlow, PyTorch, and scikit-learn, with strengths in AI/ML, data analysis, and scalable systems.
+          I’m a Master of Computer Science student at Adelaide University, focused on Data Science, Machine Learning and Cybersecurity. I work as a Teaching Assistant across three courses, Software Development Practice, Web Technology and Agile & UX, and previously led Google Developer Groups MGMCET as President (selected by Google India). I enjoy turning data into products, from published medical-imaging research to secure, well-engineered software.
         </p>
       </div>
     </div>
