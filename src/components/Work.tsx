@@ -2,7 +2,7 @@ import { useState, useCallback } from "react";
 import "./styles/Work.css";
 import WorkImage from "./WorkImage";
 import { MdArrowBack, MdArrowForward, MdArrowOutward } from "react-icons/md";
-import { FaGithub, FaFileLines } from "react-icons/fa6";
+import { FaGithub, FaFileLines, FaChartLine } from "react-icons/fa6";
 
 type Project = {
   title: string;
@@ -13,12 +13,29 @@ type Project = {
   image: string;
   github?: string;
   paper?: string;
+  demo?: string;
   badge?: string;
 };
 
 const GITHUB_PROFILE = "https://github.com/ayushsahane";
 
 const projects: Project[] = [
+  {
+    title: "SA Rental Affordability Dashboard",
+    category: "Data Analytics · SQL · Dashboarding",
+    description:
+      "End-to-end analytics on SA Government rental bond data: median weekly rents for 600+ suburbs, cleaned with Python, modelled in SQL and explored in a live dashboard.",
+    highlights: [
+      "Python pipeline cleaning 23 quarters of messy government spreadsheets",
+      "DuckDB star schema with SQL CTEs and window functions",
+      "Affordability finder, suburb trends and 12-month forecasts",
+    ],
+    tools: ["Python", "pandas", "SQL", "DuckDB", "Streamlit", "Plotly"],
+    image: "/images/sa_rent_dashboard.png",
+    github: "https://github.com/ayushsahane/sa-rental-affordability",
+    demo: "https://sa-rental-affordability.streamlit.app/",
+    badge: "Live dashboard",
+  },
   {
     title: "Brain Tumor Detection System",
     category: "Machine Learning · Medical Imaging",
@@ -161,9 +178,24 @@ const Work = () => {
                           </div>
                         </div>
                         <div className="project-actions">
-                          {project.github && (
+                          {project.demo && (
                             <a
                               className="project-btn"
+                              href={project.demo}
+                              target="_blank"
+                              rel="noreferrer"
+                              data-cursor="disable"
+                            >
+                              <FaChartLine /> Live Demo <MdArrowOutward />
+                            </a>
+                          )}
+                          {project.github && (
+                            <a
+                              className={
+                                project.demo
+                                  ? "project-btn project-btn-outline"
+                                  : "project-btn"
+                              }
                               href={project.github}
                               target="_blank"
                               rel="noreferrer"
@@ -190,7 +222,7 @@ const Work = () => {
                       <WorkImage
                         image={project.image}
                         alt={project.title}
-                        link={project.github}
+                        link={project.demo ?? project.github}
                       />
                     </div>
                   </div>
