@@ -391,3 +391,47 @@
     line-height: 6.8rem;
   }
 }
+
+/* ── Three cards (AI & ML, Programming, Teaching Assistant) ── */
+.what-box-in {
+  height: 690px;
+}
+.what-border2 svg {
+  height: 690px;
+}
+.what-content {
+  min-height: 33.33%;
+}
+.what-noTouch:hover,
+.what-content-active {
+  min-height: 54%;
+}
+.what-noTouch:hover ~ .what-content,
+.what-box-in:hover .what-noTouch:not(:hover),
+.what-content.what-sibling {
+  min-height: 23%;
+}
+.what-content h3 {
+  line-height: 1.05;
+}
+@media only screen and (max-width: 1400px) {
+  .what-box-in,
+  .what-border2 svg {
+    height: 570px;
+  }
+}
+@media only screen and (max-width: 1024px) {
+  .what-box-in,
+  .what-border2 svg {
+    height: 690px;
+  }
+}
+@media only screen and (max-width: 900px) {
+  .what-box:last-child {
+    height: 680px;
+  }
+  .what-box-in,
+  .what-border2 svg {
+    height: 640px;
+  }
+}

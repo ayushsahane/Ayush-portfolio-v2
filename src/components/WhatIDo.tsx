@@ -58,6 +58,8 @@ const WhatIDo = () => {
               />
             </svg>
           </div>
+
+          {/* ── Card 1: AI & ML ── */}
           <div
             className="what-content what-noTouch"
             ref={(el) => setRef(el, 0)}
@@ -107,6 +109,8 @@ const WhatIDo = () => {
               <div className="what-arrow"></div>
             </div>
           </div>
+
+          {/* ── Card 2: Programming ── */}
           <div
             className="what-content what-noTouch"
             ref={(el) => setRef(el, 1)}
@@ -142,6 +146,48 @@ const WhatIDo = () => {
                 <div className="what-tags">Matplotlib</div>
                 <div className="what-tags">HTML/CSS</div>
                 <div className="what-tags">PHP</div>
+              </div>
+              <div className="what-arrow"></div>
+            </div>
+          </div>
+
+          {/* ── Card 3: Teaching Assistant ── */}
+          <div
+            className="what-content what-noTouch"
+            ref={(el) => setRef(el, 2)}
+          >
+            <div className="what-border1">
+              <svg height="100%">
+                <line
+                  x1="0"
+                  y1="100%"
+                  x2="100%"
+                  y2="100%"
+                  stroke="white"
+                  strokeWidth="2"
+                  strokeDasharray="6,6"
+                />
+              </svg>
+            </div>
+            <div className="what-corner"></div>
+            <div className="what-content-in">
+              <h3>TEACHING ASSISTANT</h3>
+              <h4>Adelaide University · 2026 – Present</h4>
+              <p>
+                TA for Software Development Practice, Web Technology and Agile
+                &amp; UX: running practicals, debugging with students, marking
+                assignments and coaching Agile teams.
+              </p>
+              <h5>Skillset & tools</h5>
+              <div className="what-content-flex">
+                <div className="what-tags">C/C++</div>
+                <div className="what-tags">OOP</div>
+                <div className="what-tags">HTML/CSS</div>
+                <div className="what-tags">JavaScript</div>
+                <div className="what-tags">Agile/Scrum</div>
+                <div className="what-tags">Jira</div>
+                <div className="what-tags">Miro-Board</div>
+                <div className="what-tags">UX Feedback</div>
               </div>
               <div className="what-arrow"></div>
             </div>
