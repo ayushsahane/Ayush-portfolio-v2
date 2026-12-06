@@ -21,6 +21,22 @@ const GITHUB_PROFILE = "https://github.com/ayushsahane";
 
 const projects: Project[] = [
   {
+    title: "Compass: Adelaide Uni Course & Policy Assistant",
+    category: "Generative AI · RAG · Full-Stack",
+    description:
+      "A chatbot that answers student questions about courses, prerequisites, enrolment and university policy using only Adelaide University's official pages, with a citation on every answer.",
+    highlights: [
+      "Hybrid search (BM25 + embeddings) over 1,200+ official pages",
+      "Code-based prerequisite checker; refuses instead of guessing",
+      "Evaluated: 95% accuracy, 98% citation support, 90% correct refusals",
+    ],
+    tools: ["Python", "Gemini API", "RAG", "FastAPI", "React", "TypeScript", "Docker"],
+    image: "/images/compass_rag.png",
+    github: "https://github.com/ayushsahane/adelaide-uni-assistant",
+    demo: "https://compass-uni-us.onrender.com",
+    badge: "Live demo · RAG + evaluation",
+  },
+  {
     title: "SA Rental Affordability Dashboard",
     category: "Data Analytics · SQL · Dashboarding",
     description:
@@ -52,20 +68,6 @@ const projects: Project[] = [
     demo: "https://brain-tumor-detection-system-9q1l.onrender.com",
     paper: "https://www.irjet.net/archives/V12/i3/IRJET-V12I3146.pdf",
     badge: "Live demo · Published IRJET",
-  },
-  {
-    title: "Stock Price Prediction",
-    category: "Deep Learning · Time-Series Forecasting",
-    description:
-      "A stacked LSTM recurrent neural network that forecasts Google stock prices from five years of historical market data.",
-    highlights: [
-      "Data cleaning, feature scaling and 60-day sliding windows",
-      "Stacked LSTM layers with dropout regularisation",
-      "Predicted vs. real price evaluation on unseen 2017 data",
-    ],
-    tools: ["Python", "Keras", "Pandas", "scikit-learn", "Matplotlib"],
-    image: "/images/stock_lstm.png",
-    github: "https://github.com/ayushsahane/Stock-Prediction",
   },
   {
     title: "Secure Overlay Chat Protocol",
