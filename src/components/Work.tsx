@@ -74,7 +74,7 @@ const projects: Project[] = [
     description:
       "My IRJET-published CNN rebuilt as a production-style ML service: leak-free evaluation, tracked experiments, an explainable model API and live cloud deployment.",
     highlights: [
-      "Leak-free split via image hashing: 95.4% accuracy, 0.979 ROC AUC",
+      "Leak-free split via image hashing: 91.6% accuracy, 0.967 ROC AUC",
       "MLflow experiment tracking and model registry, Grad-CAM explanations",
       "Dockerised FastAPI API with CI tests, metrics and drift monitoring",
     ],
