@@ -21,6 +21,22 @@ const GITHUB_PROFILE = "https://github.com/ayushsahane";
 
 const projects: Project[] = [
   {
+    title: "Running Late: Live Transport Reliability",
+    category: "Data Engineering · Analytics · AI Agent",
+    description:
+      "A live data platform that checks every bus, train and tram in Adelaide, Sydney and Melbourne against the timetable every 10 minutes, and tells commuters which service to catch to arrive on time.",
+    highlights: [
+      "Pipeline over 9 live GTFS-Realtime feeds into a tested dbt warehouse",
+      "Trip planner: timetable + 28 days of real delays, on time 9 days in 10",
+      "Guarded text-to-SQL agent (Gemini): 22/22 on an evaluation set",
+    ],
+    tools: ["Python", "dbt", "DuckDB", "FastAPI", "React", "Gemini API", "Docker", "GitHub Actions"],
+    image: "/images/running_late.png",
+    github: "https://github.com/ayushsahane/running-late",
+    demo: "https://running-late.onrender.com",
+    badge: "Live data · Updated every 10 min",
+  },
+  {
     title: "Compass: Adelaide Uni Course & Policy Assistant",
     category: "Generative AI · RAG · Full-Stack",
     description:
@@ -68,21 +84,6 @@ const projects: Project[] = [
     demo: "https://brain-tumor-detection-system-9q1l.onrender.com",
     paper: "https://www.irjet.net/archives/V12/i3/IRJET-V12I3146.pdf",
     badge: "Live demo · Published IRJET",
-  },
-  {
-    title: "Secure Overlay Chat Protocol",
-    category: "Cybersecurity · Backend Engineering",
-    description:
-      "A secure chat platform (v1.3) built around protocol-oriented message handling and a privacy-focused design.",
-    highlights: [
-      "Django backend for authentication and message flow control",
-      "Modular architecture for reliability and maintainability",
-      "Iterative protocol versions up to V1.3",
-    ],
-    tools: ["Python", "Django", "SQLite", "JavaScript", "HTML/CSS", "Git"],
-    image: "/images/secure_chat.png",
-    // TODO: replace with the repository link once the repo is public
-    github: GITHUB_PROFILE,
   },
 ];
 
